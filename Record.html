@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Details Table</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+body{
+    background:linear-gradient(135deg,#78dcf0,#39cee8);
+    min-height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    padding:40px 20px;
+    font-family:'Segoe UI',sans-serif;
+}
+
+.card{
+    width:100%;
+    max-width:1100px;
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 12px 40px rgba(0,0,0,.25);
+}
+
+.card-header{
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    text-align:center;
+    padding:25px;
+}
+
+.card-header h2{
+    color:#fff;
+    font-weight:800;
+    margin:0;
+}
+
+.card-header p{
+    color:rgba(255,255,255,.9);
+    margin-top:5px;
+}
+
+.toolbar{
+    padding:15px 25px;
+    text-align:right;
+    background:#fff;
+}
+
+.btn-add{
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    color:white;
+    border:none;
+    font-weight:600;
+}
+
+.btn-add:hover{
+    color:white;
+    opacity:.9;
+}
+
+.table thead{
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    color:white;
+}
+
+.table thead th{
+    padding:14px;
+    border:none;
+}
+
+.table tbody tr:hover{
+    background:#e8f4ff;
+    transform:scale(1.01);
+    transition:.2s;
+}
+
+.table tbody td{
+    padding:12px;
+    vertical-align:middle;
+}
+
+.avatar{
+    width:36px;
+    height:36px;
+    border-radius:50%;
+    background:linear-gradient(135deg,#4facfe,#00f2fe);
+    color:white;
+    font-weight:bold;
+    display:inline-flex;
+    justify-content:center;
+    align-items:center;
+    margin-right:10px;
+}
+
+.student-name{
+    display:flex;
+    align-items:center;
+}
+
+.badge-pass{
+    color: green;
+    font-weight: bold;
+}
+
+.badge-fail{
+    color: red;
+    font-weight: bold;
+}
+
+.badge-absent{
+    color: orange;
+    font-weight: bold;
+}
+
+.badge-grade{
+    color: black;
+    font-weight: bold;
+}
+
+#absentBadge{
+    background:#ffc107 !important;
+    color:rgb(228, 225, 225) !important;
+    font-weight:bold;
+}
+
+.btn-delete{
+    background:#fee2e2;
+    color:#dc2626;
+    border:none;
+    padding:6px 12px;
+    border-radius:8px;
+    font-weight:600;
+}
+
+.btn-delete:hover{
+    background:#dc2626;
+    color:white;
+}
+
+.table-footer{
+    background:#f8faff;
+    border-top:2px solid #e2eaf6;
+    padding:15px 25px;
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+}
+
+.summary-badge{
+    color:white;
+    padding:5px 12px;
+    border-radius:20px;
+    margin-left:5px;
+    font-size:12px;
+    font-weight:bold;
+}
+
+.modal-header{
+    background:linear-gradient(to right,#4facfe,#00f2fe);
+    color:white;
+}
+
+.modal-header .btn-close{
+    filter:invert(1);
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="card-header">
+<h2>Student Details Table</h2>
+<p>Academic Performance Report</p>
+</div>
+
+<div class="toolbar">
+<button class="btn btn-add"
+data-bs-toggle="modal"
+data-bs-target="#studentModal">
++ Add Student
+</button>
+</div>
+
+<div class="table-responsive">
+<table class="table table-bordered mb-0" id="studentTable">
+
+<thead>
+<tr>
+<th>S.NO</th>
+<th>Student Name</th>
+<th>Roll No</th>
+<th>Department</th>
+<th>Marks</th>
+<th>Grade</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+</thead>
+
+<tbody id="studentTableBody">
+<tbody id="studentTableBody">
+
+<tr>
+<td>1</td>
+<td><div class="student-name"><span class="avatar">K</span>KRITI R</div></td>
+<td>CS240111</td>
+<td>Computer Science</td>
+<td>92</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>2</td>
+<td><div class="student-name"><span class="avatar">L</span>LAVANYA P</div></td>
+<td>EC240115</td>
+<td>Electronics</td>
+<td>78</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>3</td>
+<td><div class="student-name"><span class="avatar">K</span>KARTHICK M</div></td>
+<td>C2401129</td>
+<td>Civil</td>
+<td>35</td>
+<td><span class="badge-grade grade-f">F</span></td>
+<td><span class="badge-fail">Fail</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>4</td>
+<td><div class="student-name"><span class="avatar">D</span>DHARSHINI S</div></td>
+<td>CS2401038</td>
+<td>Computer Science</td>
+<td>88</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>5</td>
+<td><div class="student-name"><span class="avatar">M</span>MATHIVARSHINI M</div></td>
+<td>EC2401125</td>
+<td>Electronics</td>
+<td>81</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>6</td>
+<td><div class="student-name"><span class="avatar">M</span>MALVIKA SUNIL SINGH</div></td>
+<td>ME2401120</td>
+<td>Mechanical</td>
+<td>57</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>7</td>
+<td><div class="student-name"><span class="avatar">M</span>MANOJ V</div></td>
+<td>CS2401122</td>
+<td>Computer Science</td>
+<td>95</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>8</td>
+<td><div class="student-name"><span class="avatar">S</span>SABARI M</div></td>
+<td>CE2401149</td>
+<td>Civil</td>
+<td>42</td>
+<td><span class="badge-grade grade-f">F</span></td>
+<td><span class="badge-fail">Fail</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>9</td>
+<td><div class="student-name"><span class="avatar">N</span>NITHYA</div></td>
+<td>EC2401145</td>
+<td>Electronics</td>
+<td>74</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>10</td>
+<td><div class="student-name"><span class="avatar">R</span>RAMYA S<Kbd></Kbd></div></td>
+<td>CS2401164</td>
+<td>Computer Science</td>
+<td>89</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>11</td>
+<td><div class="student-name"><span class="avatar">R</span>RAKSHIDA M</div></td>
+<td>EC2401162</td>
+<td>Electronics</td>
+<td>91</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>12</td>
+<td><div class="student-name"><span class="avatar">R</span>RAJASRI M</div></td>
+<td>ME2401163</td>
+<td>Mechanical</td>
+<td>48</td>
+<td><span class="badge-grade grade-f">F</span></td>
+<td><span class="badge-fail">Fail</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>13</td>
+<td><div class="student-name"><span class="avatar">K</span>KASHVI S S</div></td>
+<td>CE2401102</td>
+<td>Civil</td>
+<td>76</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>14</td>
+<td><div class="student-name"><span class="avatar">B</span>BHABU S</div></td>
+<td>CS240114</td>
+<td>Computer Science</td>
+<td>84</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>15</td>
+<td><div class="student-name"><span class="avatar">K</span>KANISHKA D</div></td>
+<td>EC2401062</td>
+<td>Electronics</td>
+<td>63</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>16</td>
+<td><div class="student-name"><span class="avatar">M</span>MANIMEGALAI M</div></td>
+<td>ME2401121</td>
+<td>Mechanical</td>
+<td>93</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>17</td>
+<td><div class="student-name"><span class="avatar">U</span>USHA M</div></td>
+<td>CE2401152</td>
+<td>Civil</td>
+<td>55</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>18</td>
+<td><div class="student-name"><span class="avatar">C</span>CHITRA G</div></td>
+<td>CS2401118</td>
+<td>Computer Science</td>
+<td>97</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>19</td>
+<td><div class="student-name"><span class="avatar">F</span>FARHAN D</div></td>
+<td>EC2401119</td>
+<td>Electronics</td>
+<td>38</td>
+<td><span class="badge-grade grade-f">F</span></td>
+<td><span class="badge-fail">Fail</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>20</td>
+<td><div class="student-name"><span class="avatar">G</span>GAYATRI S</div></td>
+<td>ME240020</td>
+<td>Mechanical</td>
+<td>83</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>21</td>
+<td><div class="student-name"><span class="avatar">H</span>HARSHA M</div></td>
+<td>CE2403021</td>
+<td>Civil</td>
+<td>69</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>22</td>
+<td><div class="student-name"><span class="avatar">J</span>JAYA LAKSHIMI K</div></td>
+<td>CS24024022</td>
+<td>Computer Science</td>
+<td>98</td>
+<td><span class="badge-grade grade-a">A</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>23</td>
+<td><div class="student-name"><span class="avatar">N</span>NANDHINI N</div></td>
+<td>EC2402238</td>
+<td>Electronics</td>
+<td>72</td>
+<td><span class="badge-grade grade-c">C</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>24</td>
+<td><div class="student-name"><span class="avatar">R</span>RITHIKA R</div></td>
+<td>ME24021024</td>
+<td>Mechanical</td>
+<td>44</td>
+<td><span class="badge-grade grade-f">F</span></td>
+<td><span class="badge-fail">Fail</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>25</td>
+<td><div class="student-name"><span class="avatar">S</span>SHARMILA R</div></td>
+<td>CS24011025</td>
+<td>Computer Science</td>
+<td>86</td>
+<td><span class="badge-grade grade-b">B</span></td>
+<td><span class="badge-pass">Pass</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+
+<tr>
+<td>26</td>
+<td><div class="student-name"><span class="avatar">A</span>ARUN K</div></td>
+<td>CS240126</td>
+<td>Computer Science</td>
+<td>--</td>
+<td><span class="badge-grade">N/A</span></td>
+<td><span class="badge-absent">ABSENT</span></td>
+<td><button class="btn-delete" onclick="deleteRow(this)">Delete</button></td>
+</tr>
+</tbody>
+</table>
+</div>
+<div class="table-footer">
+<span>Total Students :
+<strong id="totalCount">26</strong>
+</span>
+<span>
+<span class="summary-badge bg-success" id="passBadge">Pass : 20</span>
+<span class="summary-badge bg-danger" id="failBadge">Fail : 5</span>
+<span class="summary-badge" id="absentBadge">Absent : 1</span>
+<span class="summary-badge" style="background:#4facfe;color:white;" id="avgBadge">
+Avg Marks : 68.3
+</span>
+</span>
+</div>
+<div class="modal fade" id="studentModal">
+<div class="modal-dialog">
+<div class="modal-content">
+
+<div class="modal-header">
+<h5>Add Student</h5>
+<button class="btn-close" data-bs-dismiss="modal"></button>
+</div>
+
+<div class="modal-body">
+
+<form id="studentForm">
+
+<div class="mb-3">
+<label>Name</label>
+<input type="text" id="name" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Roll No</label>
+<input type="text" id="roll" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Department</label>
+<input type="text" id="dept" class="form-control" required>
+</div>
+
+<div class="mb-3">
+<label>Marks</label>
+<input type="number" id="marks" class="form-control" min="0" max="100" required>
+</div>
+
+</form>
+
+</div>
+
+<div class="modal-footer">
+<button class="btn btn-secondary" data-bs-dismiss="modal">Cancel</button>
+<button class="btn btn-add" onclick="addStudent()">Add Student</button>
+</div>
+
+</div>
+</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+
+function getGrade(marks){
+
+    if(marks == -1)
+        return {grade:"N/A", pass:"ABSENT"};
+
+    if(marks >= 90)
+        return {grade:"A", pass:"PASS"};
+
+    if(marks >= 75)
+        return {grade:"B", pass:"PASS"};
+
+    if(marks >= 50)
+        return {grade:"C", pass:"PASS"};
+
+    return {grade:"F", pass:"FAIL"};
+}
+
+function updateSummary(){
+
+let rows=document.querySelectorAll("#studentTableBody tr");
+
+let total=rows.length;
+let pass=0;
+let fail=0;
+let absent=0;
+let totalMarks=0;
+
+rows.forEach((row,index)=>{
+
+row.cells[0].innerText=index+1;
+
+let status=row.cells[6].innerText.trim();
+
+if(status==="Pass")
+pass++;
+else if(status==="Fail")
+fail++;
+else if(status==="ABSENT")
+absent++;
+
+let marks=parseFloat(row.cells[4].innerText);
+
+if(!isNaN(marks))
+totalMarks+=marks;
+
+});
+
+let avg=(totalMarks/(pass+fail)).toFixed(1);
+
+document.getElementById("totalCount").innerText=total;
+document.getElementById("passBadge").innerText="Pass : "+pass;
+document.getElementById("failBadge").innerText="Fail : "+fail;
+document.getElementById("absentBadge").innerText="Absent : "+absent;
+document.getElementById("avgBadge").innerText="Avg Marks : "+avg;
+}
+
+function deleteRow(btn){
+btn.closest("tr").remove();
+updateSummary();
+}
+
+function addStudent(){
+
+let name=document.getElementById("name").value;
+let roll=document.getElementById("roll").value;
+let dept=document.getElementById("dept").value;
+let marks=parseFloat(document.getElementById("marks").value);
+
+if(!name || !roll || !dept || isNaN(marks)){
+alert("Fill all fields");
+return;
+}
+
+let info=getGrade(marks);
+
+let tbody=document.getElementById("studentTableBody");
+
+let row=document.createElement("tr");
+
+row.innerHTML=`
+
+<td>${tbody.rows.length+1}</td>
+
+<td>
+<div class="student-name">
+<span class="avatar">${name.charAt(0).toUpperCase()}</span>
+${name}
+</div>
+</td>
+
+<td>${roll}</td>
+
+<td>${dept}</td>
+
+<td>${marks}</td>
+
+<td>
+<span class="badge-grade ${info.class}">
+${info.grade}
+</span>
+</td>
+
+<td>
+${info.pass ?
+'<span class="badge-pass">Pass</span>' :
+'<span class="badge-fail">Fail</span>'}
+</td>
+
+<td>
+<button class="btn-delete"
+onclick="deleteRow(this)">
+Delete
+</button>
+</td>
+`;
+
+tbody.appendChild(row);
+
+document.getElementById("studentForm").reset();
+
+bootstrap.Modal
+.getInstance(document.getElementById("studentModal"))
+.hide();
+
+updateSummary();
+}
+</script>
+
+</body>
+</html>
